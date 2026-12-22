@@ -26,9 +26,17 @@ import os
 import sys
 
 
+NOTES = (
+    "pear", "melon", "magnolia", "peach", "mandarin", "bergamot",
+    "jasmine", "lily-of-the-valley", "tuberose", "freesia", "rose",
+    "orchid", "plum", "violet", "musk", "vanilla", "cedar", "blackberry",
+)
+
+
 def main() -> None:
-    # Gate: UTF-8 text of 1 to 900 characters.
+    # Gate: UTF-8 text of 1 to 900 characters, every named note present.
     assert 1 <= len(RECIPE) + 1 <= 900
+    assert all(note in RECIPE for note in NOTES)
     out = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
     parent = os.path.dirname(os.path.abspath(out))
     os.makedirs(parent, exist_ok=True)
